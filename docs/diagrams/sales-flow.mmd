@@ -1,0 +1,33 @@
+flowchart TB
+    S0([开始]) --> S1[选择客户并创建销售单]
+    S1 --> S2[录入车型、数量和销售单价]
+    S2 --> S3{明细是否合法且不为空？}
+    S3 -- 否 --> S2
+    S3 -- 是 --> S4{确认销售出库？}
+    S4 -- 否，取消单据 --> S5[状态改为 CANCELLED]
+    S5 --> S_END([结束])
+    S4 -- 是 --> S6[开始数据库事务]
+    S6 --> S7[检查全部车型库存]
+    S7 --> S8{库存是否充足？}
+    S8 -- 否 --> S9[回滚事务并提示库存不足]
+    S9 --> S_END
+    S8 -- 是 --> S10[计算并保存销售总金额]
+    S10 --> S11[按明细扣减车型库存]
+    S11 --> S12[状态改为 COMPLETED]
+    S12 --> S13{全部操作成功？}
+    S13 -- 是 --> S14[提交事务]
+    S14 --> S_END
+    S13 -- 否 --> S15[回滚事务并提示失败]
+    S15 --> S_END
+
+    classDef startEnd fill:#1d4ed8,color:#ffffff,stroke:#1e3a8a,stroke-width:2px;
+    classDef action fill:#f8fafc,color:#1e293b,stroke:#94a3b8,stroke-width:1px;
+    classDef decision fill:#fef3c7,color:#78350f,stroke:#d97706,stroke-width:1.5px;
+    classDef success fill:#dcfce7,color:#14532d,stroke:#16a34a,stroke-width:1.5px;
+    classDef failure fill:#fee2e2,color:#7f1d1d,stroke:#dc2626,stroke-width:1.5px;
+
+    class S0,S_END startEnd;
+    class S1,S2,S6,S7,S10,S11,S12 action;
+    class S3,S4,S8,S13 decision;
+    class S14 success;
+    class S5,S9,S15 failure;

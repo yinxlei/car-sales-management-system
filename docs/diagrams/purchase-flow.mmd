@@ -1,0 +1,29 @@
+flowchart TB
+    P0([开始]) --> P1[选择供应商并创建采购单]
+    P1 --> P2[录入车型、数量和采购单价]
+    P2 --> P3{明细是否合法且不为空？}
+    P3 -- 否 --> P2
+    P3 -- 是 --> P4{确认采购入库？}
+    P4 -- 否，取消单据 --> P5[状态改为 CANCELLED]
+    P5 --> P_END([结束])
+    P4 -- 是 --> P6[开始数据库事务]
+    P6 --> P7[计算并保存采购总金额]
+    P7 --> P8[按明细增加车型库存]
+    P8 --> P9[状态改为 COMPLETED]
+    P9 --> P10{全部操作成功？}
+    P10 -- 是 --> P11[提交事务]
+    P11 --> P_END
+    P10 -- 否 --> P12[回滚事务并提示失败]
+    P12 --> P_END
+
+    classDef startEnd fill:#1d4ed8,color:#ffffff,stroke:#1e3a8a,stroke-width:2px;
+    classDef action fill:#f8fafc,color:#1e293b,stroke:#94a3b8,stroke-width:1px;
+    classDef decision fill:#fef3c7,color:#78350f,stroke:#d97706,stroke-width:1.5px;
+    classDef success fill:#dcfce7,color:#14532d,stroke:#16a34a,stroke-width:1.5px;
+    classDef failure fill:#fee2e2,color:#7f1d1d,stroke:#dc2626,stroke-width:1.5px;
+
+    class P0,P_END startEnd;
+    class P1,P2,P6,P7,P8,P9 action;
+    class P3,P4,P10 decision;
+    class P11 success;
+    class P5,P12 failure;
