@@ -19,10 +19,14 @@ car-sales-management-system/
 │       └── er-diagram.png
 ├── sql/
 │   ├── 01_schema.sql
-│   ├── 02_constraints_indexes.sql
+│   ├── 02_seed_data.sql
 │   ├── 03_views.sql
-│   ├── 04_procedures_triggers.sql
-│   └── 05_sample_data.sql
+│   ├── 04_procedures.sql
+│   ├── 05_triggers.sql
+│   ├── 06_users_permissions.sql
+│   ├── 07_test_cases.sql
+│   └── migrations/
+│       └── 20261202_fix_constraints_indexes.sql
 ├── app/
 │   ├── __init__.py
 │   ├── config.py
@@ -55,10 +59,10 @@ car-sales-management-system/
 ## 分层说明
 
 - `routes/`：接收网页请求并选择返回的页面。
-- `services/`：保存采购入库、销售出库等业务规则和事务逻辑。
+- `services/`：封装普通 SQL、视图查询和存储过程调用，不重复实现数据库中的业务规则。
 - `templates/`：保存 HTML 页面模板。
 - `static/`：保存页面样式和少量浏览器脚本。
-- `sql/`：保存可按顺序执行的数据库脚本。
+- `sql/`：项目核心，根目录脚本按编号顺序执行；`migrations/` 仅保存已有数据库的历史修复脚本，不参与全新初始化。
 - `docs/`：保存课程设计过程文档及报告素材。
 - `tests/`：保存关键功能测试。
 
