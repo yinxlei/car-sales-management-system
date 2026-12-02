@@ -9,6 +9,7 @@ car-sales-management-system/
 │   ├── requirements.md
 │   ├── database-design.md
 │   ├── data-dictionary.md
+│   ├── relational-schema.md
 │   ├── development-plan.md
 │   ├── project-structure.md
 │   ├── test-plan.md
