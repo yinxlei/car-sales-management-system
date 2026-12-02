@@ -1,0 +1,50 @@
+flowchart TB
+    SYSTEM[汽车销售管理系统]
+
+    subgraph MODULES[ ]
+        direction LR
+
+        subgraph BASIC_GROUP[基础信息管理]
+            direction TB
+            BASIC[基础信息管理]
+            BASIC --> B1[厂商信息管理]
+            BASIC --> B2[车型信息管理]
+            BASIC --> B3[供应商信息管理]
+            BASIC --> B4[客户信息管理]
+        end
+
+        subgraph PURCHASE_GROUP[进货管理]
+            direction TB
+            PURCHASE[进货管理]
+            PURCHASE --> P1[新建采购单]
+            PURCHASE --> P2[维护采购明细]
+            PURCHASE --> P3[确认采购入库]
+            PURCHASE --> P4[采购记录查询与统计]
+        end
+
+        subgraph SALES_GROUP[销售管理]
+            direction TB
+            SALES[销售管理]
+            SALES --> S1[新建销售单]
+            SALES --> S2[维护销售明细]
+            SALES --> S3[库存检查与确认出库]
+            SALES --> S4[库存与销售查询统计]
+        end
+    end
+
+    SYSTEM --> BASIC
+    SYSTEM --> PURCHASE
+    SYSTEM --> SALES
+
+    classDef root fill:#1d4ed8,color:#ffffff,stroke:#1e3a8a,stroke-width:2px;
+    classDef module fill:#dbeafe,color:#172554,stroke:#3b82f6,stroke-width:1.5px;
+    classDef item fill:#f8fafc,color:#1e293b,stroke:#94a3b8,stroke-width:1px;
+
+    class SYSTEM root;
+    class BASIC,PURCHASE,SALES module;
+    class B1,B2,B3,B4,P1,P2,P3,P4,S1,S2,S3,S4 item;
+
+    style MODULES fill:none,stroke:none
+    style BASIC_GROUP fill:#f8fafc,stroke:#cbd5e1
+    style PURCHASE_GROUP fill:#f8fafc,stroke:#cbd5e1
+    style SALES_GROUP fill:#f8fafc,stroke:#cbd5e1

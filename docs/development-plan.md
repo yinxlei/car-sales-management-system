@@ -12,7 +12,7 @@
 - [x] 确定课设题目与技术路线。
 - [x] 确定三个功能模块。
 - [x] 明确项目边界和不实现的功能。
-- [ ] 绘制系统功能结构图。
+- [x] 绘制系统功能结构图。
 - [ ] 绘制主要业务流程图。
 
 成果：需求分析、功能结构图、业务流程图。
@@ -64,6 +64,5 @@
 
 ## 下一项任务
 
-1. 绘制系统功能结构图并保存到 `docs/images/function-structure.png`。
-2. 绘制采购入库、销售出库两个主要业务流程，并保存到 `docs/images/business-flow.png`。
-3. 将已绘制的 E-R 图导出到 `docs/images/er-diagram.png`，核对后再进入统计视图设计。
+1. 绘制采购入库、销售出库两个主要业务流程，并保存到 `docs/images/business-flow.png`。
+2. 将已绘制的 E-R 图导出到 `docs/images/er-diagram.png`，核对后再进入统计视图设计。
