@@ -19,12 +19,11 @@ car-sales-management-system/
 │       └── er-diagram.png
 ├── sql/
 │   ├── 01_schema.sql
-│   ├── 02_seed_data.sql
-│   ├── 03_views.sql
-│   ├── 04_procedures.sql
-│   ├── 05_triggers.sql
-│   ├── 06_users_permissions.sql
-│   ├── 07_test_cases.sql
+│   ├── 02_views.sql
+│   ├── 03_procedures.sql
+│   ├── 04_triggers.sql
+│   ├── 05_users_permissions.sql
+│   ├── 06_test_cases.sql
 │   └── migrations/
 │       └── 20261202_fix_constraints_indexes.sql
 ├── app/
@@ -63,6 +62,7 @@ car-sales-management-system/
 - `templates/`：保存 HTML 页面模板。
 - `static/`：保存页面样式和少量浏览器脚本。
 - `sql/`：项目核心，根目录脚本按编号顺序执行；`migrations/` 仅保存已有数据库的历史修复脚本，不参与全新初始化。
+- 演示数据不单独作为交付文件，在 `06_test_cases.sql` 中按测试场景创建并清理。
 - `docs/`：保存课程设计过程文档及报告素材。
 - `tests/`：保存关键功能测试。
 
